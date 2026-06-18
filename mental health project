@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Journal App</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f7fc;
+        }
+
+        header{
+            background:#4CAF50;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+
+        .container{
+            width:80%;
+            margin:20px auto;
+        }
+
+        .card{
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+            margin-bottom:20px;
+        }
+
+        h2{
+            margin-bottom:15px;
+        }
+
+        textarea{
+            width:100%;
+            height:120px;
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        select{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+            border-radius:5px;
+        }
+
+        button{
+            background:#4CAF50;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            margin-top:10px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#45a049;
+        }
+
+        .entry{
+            background:#e8f5e9;
+            padding:15px;
+            margin-top:10px;
+            border-radius:5px;
+        }
+
+        footer{
+            text-align:center;
+            padding:15px;
+            background:#333;
+            color:white;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Mental Health Journal App</h1>
+        <p>Track Your Mood & Daily Thoughts</p>
+    </header>
+
+    <div class="container">
+
+        <div class="card">
+            <h2>Today's Mood</h2>
+
+            <select id="mood">
+                <option>😊 Happy</option>
+                <option>😌 Calm</option>
+                <option>😐 Neutral</option>
+                <option>😔 Sad</option>
+                <option>😟 Anxious</option>
+            </select>
+        </div>
+
+        <div class="card">
+            <h2>Write Your Journal</h2>
+
+            <textarea id="journalText"
+                placeholder="Write about your day..."></textarea>
+
+            <button onclick="saveEntry()">Save Entry</button>
+        </div>
+
+        <div class="card">
+            <h2>Journal History</h2>
+            <div id="entries"></div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Mental Health Journal App</p>
+    </footer>
+
+    <script>
+        function saveEntry() {
+
+            let mood = document.getElementById("mood").value;
+            let text = document.getElementById("journalText").value;
+
+            if(text.trim() === ""){
+                alert("Please write something!");
+                return;
+            }
+
+            let entry = document.createElement("div");
+            entry.classList.add("entry");
+
+            let date = new Date().toLocaleString();
+
+            entry.innerHTML = `
+                <h3>${mood}</h3>
+                <p>${text}</p>
+                <small>${date}</small>
+            `;
+
+            document.getElementById("entries").prepend(entry);
+
+            document.getElementById("journalText").value = "";
+        }
+    </script>
+
+</body>
+</html>
